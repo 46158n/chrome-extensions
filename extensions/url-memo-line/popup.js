@@ -86,10 +86,12 @@ fetchH1Button.addEventListener("click", async () => {
   try {
     const [{ result } = {}] = await chrome.scripting.executeScript({
       target: { tabId: currentTabId },
-      func: () => document.querySelector("h1")?.textContent?.trim() || "",
+      func: () =>
+        (document.querySelector("h1") || document.querySelector("h2"))
+          ?.textContent?.trim() || "",
     });
     if (!result) {
-      setStatus("h1が見つかりませんでした。");
+      setStatus("h1/h2が見つかりませんでした。");
       return;
     }
     memoEl.value = result.slice(0, 160);

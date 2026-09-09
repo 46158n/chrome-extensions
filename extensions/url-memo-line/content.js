@@ -101,7 +101,9 @@ function render(entry) {
       }
     });
     h1Btn.addEventListener("click", () => {
-      const text = document.querySelector("h1")?.textContent?.trim();
+      const text = (
+        document.querySelector("h1") || document.querySelector("h2")
+      )?.textContent?.trim();
       if (!text) return;
       input.value = text.slice(0, 160);
       input.focus();
