@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google Exclude Words Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <h1>Google Exclude Words</h1>
+          <p>Google検索の除外ワードをまとめて登録し、検索欄へワンクリックで入力します。</p>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="addTitle">
+        <h2 id="addTitle">プリセットを追加</h2>
+        <form id="addForm" class="add-form">
+          <label>
+            <span>ラベル（任意）</span>
+            <input id="labelInput" type="text" maxlength="40" placeholder="例: sample1">
+          </label>
+          <label>
+            <span>除外ワード</span>
+            <input id="wordsInput" type="text" maxlength="200" placeholder="-xxx -yyy" required>
+          </label>
+          <button class="primary" type="submit">追加</button>
+        </form>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="section" aria-labelledby="listTitle">
+        <h2 id="listTitle">登録済みプリセット</h2>
+        <div id="empty" class="empty">登録済みプリセットはありません。</div>
+        <div id="entries" class="entries"></div>
+      </section>
+    </main>
+
+    <template id="entryTemplate">
+      <article class="entry">
+        <div class="entry-main">
+          <input class="entry-label" type="text" maxlength="40" aria-label="ラベル" placeholder="ラベル">
+          <input class="entry-words" type="text" maxlength="200" aria-label="除外ワード" placeholder="-xxx -yyy">
+        </div>
+        <button class="entry-remove" type="button">削除</button>
+      </article>
+    </template>
+
+    <script src="storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

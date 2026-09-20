@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Google Exclude Words",
+  "version": "1.0.0",
+  "description": "Save multiple sets of Google search exclude words and insert them into the search box.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_title": "Google除外ワード",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

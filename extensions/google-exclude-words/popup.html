@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google Exclude Words</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <h1>Google除外ワード</h1>
+        <button id="openOptions" class="icon-button" type="button" title="登録済み一覧を編集">一覧</button>
+      </header>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <div id="empty" class="empty">まだ登録がありません。下のフォームから追加してください。</div>
+      <ul id="presetList" class="preset-list"></ul>
+
+      <form id="addForm" class="add-form">
+        <label class="field">
+          <span>ラベル（任意）</span>
+          <input id="label" type="text" maxlength="40" autocomplete="off" placeholder="例: sample1">
+        </label>
+        <label class="field">
+          <span>除外ワード</span>
+          <input id="words" type="text" maxlength="200" autocomplete="off" placeholder="-xxx -yyy" required>
+        </label>
+        <button class="primary" type="submit">追加</button>
+      </form>
+    </main>
+
+    <template id="presetTemplate">
+      <li class="preset">
+        <button class="preset-insert" type="button"></button>
+        <button class="preset-delete icon-button" type="button" title="削除">×</button>
+      </li>
+    </template>
+
+    <script src="storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
