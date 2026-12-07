@@ -34,3 +34,10 @@
 - オプションページで登録済みドメインとメモを一覧編集できる
 - URL はドメイン単位で判定し、パスやクエリ、ハッシュ部分は無視する
 - 対応 URL: `http://` / `https://`
+
+### [price-compare](extensions/price-compare/)
+
+商品ページの右下に「価格比較」ボタンを出し、押すと他のショップで同じ商品名を検索して上位 3 件の価格を差額つきで表示する。
+
+- 対応サイト: Amazon.co.jp / ヨドバシ.com（どちらで開いても、もう一方を検索する）
+- 比較先はアダプタ方式。`sites.js` の `SITES` にサイトを 1 つ足し、`manifest.json` の `host_permissions` と `content_scripts.matches` に同じホストを加えると増やせる

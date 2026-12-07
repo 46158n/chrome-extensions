@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Price Compare",
+  "version": "1.0.0",
+  "description": "Compare the price of the product you are viewing with other shopping sites.",
+  "host_permissions": [
+    "https://www.amazon.co.jp/*",
+    "https://www.yodobashi.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.co.jp/*",
+        "https://www.yodobashi.com/*"
+      ],
+      "js": ["sites.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
