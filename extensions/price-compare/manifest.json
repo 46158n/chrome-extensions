@@ -16,8 +16,26 @@
         "https://www.amazon.co.jp/*",
         "https://www.yodobashi.com/*"
       ],
-      "js": ["sites.js", "content.js"],
+      "js": [
+        "sites.js",
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Price Compare"
+  }
 }
